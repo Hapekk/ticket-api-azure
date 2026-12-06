@@ -107,7 +107,7 @@ resource "azurerm_federated_identity_credential" "github" {
   user_assigned_identity_id = azurerm_user_assigned_identity.github.id
   audience                  = ["api://AzureADTokenExchange"]
   issuer                    = "https://token.actions.githubusercontent.com"
-  subject                   = "repo:Hapekk/ticket-api-azure:ref:refs/heads/main"
+  subject                   = "repo:Hapekk@85490373/ticket-api-azure@1472364725:ref:refs/heads/main"
 }
 
 output "github_client_id" {
