@@ -81,3 +81,37 @@ output "app_url" {
   value = "https://${azurerm_container_app.app.ingress[0].fqdn}"
 }
 
+resource "azurerm_user_assigned_identity" "github" {
+  name                = "id-github-deploy"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+}
+
+resource "azurerm_role_assignment" "github_acr_push" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrPush"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+}
+
+resource "azurerm_role_assignment" "github_app" {
+  scope                = azurerm_container_app.app.id
+  role_definition_name = "Contributor"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+}
+
+resource "azurerm_federated_identity_credential" "github" {
+  name                      = "github-main"
+  user_assigned_identity_id = azurerm_user_assigned_identity.github.id
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = "https://token.actions.githubusercontent.com"
+  subject                   = "repo:Hapekk/ticket-api-azure:ref:refs/heads/main"
+}
+
+output "github_client_id" {
+  value = azurerm_user_assigned_identity.github.client_id
+}
+
+output "tenant_id" {
+  value = azurerm_user_assigned_identity.github.tenant_id
+}
+
