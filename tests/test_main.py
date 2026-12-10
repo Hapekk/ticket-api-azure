@@ -17,4 +17,9 @@ def test_create_and_list_tickets():
     assert response.status_code == 200
     assert "Drukarka nie działa" in response.json()
 
+def test_root():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json() == {"message": "ticket-api działa"}
+
 

@@ -15,3 +15,7 @@ def create_ticket(title: str):
 @app.get("/tickets")
 def list_tickets():
     return tickets
+
+@app.get("/")
+def root():
+    return {"message": "ticket-api działa"}
